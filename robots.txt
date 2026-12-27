@@ -1,0 +1,5 @@
+# joinstrut.app
+User-agent: *
+Allow: /
+
+Sitemap: https://joinstrut.app/sitemap.xml
