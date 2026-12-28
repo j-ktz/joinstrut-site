@@ -431,6 +431,46 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   .split:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){display:block}
   .phones:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){--w:min(290px,calc((100vw - 120px)/3.5));justify-content:center;margin-top:34px}
 }
+/* Tonight in Orlando: the list comes from /events.json */
+#tonight .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:20px -20px 0;padding:8px 20px}
+#tonight .days::-webkit-scrollbar{display:none}
+#tonight .days .pill{min-height:44px;padding:0 17px;font-size:15px}
+#tonight .days .pill[aria-pressed=true]{background:var(--comb);border-color:var(--comb);color:#fff}
+.evs{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--slate)}
+.evs li{border-bottom:1px solid var(--slate)}
+.evs a{display:grid;grid-template-columns:74px minmax(0,1fr) 18px;gap:0 14px;padding:16px 0;color:inherit;text-decoration:none}
+.evs time,.evs .tba{font-weight:800;font-size:18px;line-height:1.3;color:var(--neon)}
+.evs small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.3;color:var(--mist)}
+.evs b{display:block;font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.evs .at{display:block;font-size:15px;margin-top:3px}
+.evs .ln{display:block;font-size:15px;line-height:1.4;color:var(--mist);margin-top:5px}
+.evs .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.evs .tg:empty{display:none}
+.evs .tg i{font-style:normal;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:#ffffff14;color:#d8d3cb}
+.evs .tg .now{background:#32ecf624;color:var(--neon);box-shadow:0 0 12px -4px var(--neon)}
+.evs .go{align-self:center;width:18px;height:18px;color:var(--mist)}
+.evs a:hover b,.evs a:hover .go{color:var(--neon)}
+#tonight .done{margin-top:18px;color:#d8d3cb}
+#tonight .more{margin-top:16px;width:100%}
+#tonight .hint{margin-top:16px}
+/* Your posts: saved pictures, nothing loads from Instagram */
+.posts{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;list-style:none;margin:26px -20px 0;padding:4px 20px 10px}
+.posts::-webkit-scrollbar{display:none}
+.posts li{flex:0 0 min(62vw,250px)}.posts li[hidden]{display:none}
+.posts a{display:block;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #ffffff1f}
+.posts img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+#posts .cta{margin-top:18px}
+@media (min-width:900px){
+  #tonight .days{margin-inline:0;padding-inline:0}
+  .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+  .evs a{height:100%}
+  #tonight .more{width:auto}
+  #posts .top{display:flex;align-items:end;justify-content:space-between;gap:32px}#posts .top .cta{margin:0;flex:none}
+  .posts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:0}
+  .posts a{transition:transform .25s var(--glide),box-shadow .25s}
+  .posts a:hover{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--neon),0 0 26px -6px var(--neon)}
+}
+@media (prefers-reduced-motion:reduce){.posts a:hover{transform:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Strut", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS", "url": "https://joinstrut.app/", "description": "For gay, bi, trans and queer men who know what they want. See who's near, see who's out, and make your move. Free, no ads. iPhone beta in Orlando, 100 spots, 18 and older.", "image": "https://joinstrut.app/img/icon.png", "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Gay, bi, trans and queer men, 18 and older, starting in Orlando. Looking for chat, dates, friends, networking, a relationship or right now? Say so, and filter by it. No judgment."}},
 
@@ -483,6 +523,14 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 </div>
 
 <div class="wrap">
+  <section id="tonight" hidden>
+    <h2>Tonight in Orlando.</h2>
+    <p class="lead">Find what's on, pick your spot, make plans with queer guys.</p>
+    <div class="days" role="group" aria-label="Pick a day"></div>
+    <div class="list"></div>
+    <p class="hint">Tap one for its page. Times can change, so check before you go. These are the bars' events, not ours.</p>
+  </section>
+
   <section id="want" class="split">
     <h2>Say what you want.</h2>
     <p class="lead">Want him for tonight? Say so. Want him for good? Say that too. Chat, dates, friends, networking, a relationship or right now: put it on your profile and filter by it.</p>
@@ -537,6 +585,27 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     </div>
   </section>
 
+  <section id="posts">
+    <div class="top">
+      <div><h2>Follow the cock.</h2>
+      <p class="lead">There's more where these came from.</p></div>
+      <div class="cta"><a class="btn quiet" href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer">@join.strut on Instagram</a></div>
+    </div>
+    <ul class="posts" aria-label="Strut's posts">
+      <li data-from="2026-12-30T00:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/hate-to-see-him-go.webp" width="560" height="700" loading="lazy" decoding="async" alt="Hate to see him go. So say something. He looked back. Opens Strut on Instagram."></a></li>
+      <li data-from="2026-12-29T03:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/can-host.webp" width="560" height="700" loading="lazy" decoding="async" alt="Can host. He's staying in. You're coming over. Opens Strut on Instagram."></a></li>
+      <li data-from="2026-12-28T17:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/sweat-it-out.webp" width="560" height="700" loading="lazy" decoding="async" alt="Sweat it out. Then take him home. Opens Strut on Instagram."></a></li>
+      <li data-from="2026-12-28T04:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/all-positions.webp" width="560" height="700" loading="lazy" decoding="async" alt="Do you play all positions? The Your position card in Strut, with Versatile picked. Opens Strut on Instagram."></a></li>
+      <li data-from="2026-12-28T03:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/good-with-his-hands.webp" width="560" height="700" loading="lazy" decoding="async" alt="Good with his hands. Better with yours. Opens Strut on Instagram."></a></li>
+      <li data-from="2026-12-28T02:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/sunday-service.webp" width="560" height="700" loading="lazy" decoding="async" alt="Sunday service. Come for the chat. Or just come. Opens Strut on Instagram."></a></li>
+      <li><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/other-cocks.webp" width="560" height="700" loading="lazy" decoding="async" alt="We're not like the other cocks: Orlando, on tap; Icebreakers; Us or Just me; Free Incognito. Opens Strut on Instagram."></a></li>
+      <li><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/big-plans.webp" width="560" height="700" loading="lazy" decoding="async" alt="Big plans? Show us yours. The Plans page in Strut. Opens Strut on Instagram."></a></li>
+      <li><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/new-cock.webp" width="560" height="700" loading="lazy" decoding="async" alt="Strut's rooster in cyan and red neon. Opens Strut on Instagram."></a></li>
+      <li><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/tired.webp" width="560" height="700" loading="lazy" decoding="async" alt="Tired of the grind? Meet guys nearby. Opens Strut on Instagram."></a></li>
+      <li><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/safety.webp" width="560" height="700" loading="lazy" decoding="async" alt="Safety isn't a perk. It's the point. Opens Strut on Instagram."></a></li>
+    </ul>
+  </section>
+
   <section id="faq" class="split">
     <h2>Go ahead, ask.</h2>
     <div class="side qs">
@@ -557,7 +626,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   <div class="final">
     <h2>Your move.</h2>
     <div class="cta"><a class="btn" href="/join/">Get the beta</a></div>
-    <p class="beta">iPhone beta. Orlando. 100 spots. 18 and older. Demo people are made up, and so is who is at each place.</p>
+    <p class="beta">iPhone beta. Orlando. 100 spots. 18 and older. Demo people are made up, and so is who is at each place. So are the guys in our posts.</p>
   </div>
 
   <footer>
@@ -1140,6 +1209,80 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 
   var st=$('#sticky'),hero=$('.hero');
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)},{threshold:0}).observe(hero)}
+})();
+</script>
+<script>
+// Tonight in Orlando. Real events from /events.json, by Orlando's clock wherever you are.
+// To update: swap events.json. Nothing past its last day ever shows, and with no list the section stays hidden.
+(function(){
+  var sec=document.getElementById('tonight'),days=sec.querySelector('.days'),list=sec.querySelector('.list');
+  var LATE=240,CAP=6,DAYS=7,data=null,pick='',all=false;
+  function pad(n){return (n<10?'0':'')+n}
+  function shift(d,n){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+  // A night runs until 4 AM, so 1 AM on Saturday still counts as Friday.
+  function orlando(){
+    var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
+    var d=p.year+'-'+pad(p.month)+'-'+pad(p.day),m=p.hour%24*60+p.minute;
+    return m<LATE?{d:shift(d,-1),m:m+1440}:{d:d,m:m};
+  }
+  function mins(t){return t.slice(0,2)*60+ +t.slice(3)}
+  function end(e){if(!e.e)return 0;var x=mins(e.e);return x<=mins(e.s)?x+1440:x}
+  function over(e,now){
+    if(!e.s||e.d!==now.d)return false;
+    if(e.e)return now.m>=end(e);
+    return mins(e.s)<960&&now.m>=mins(e.s)+240;   // a daytime event with no posted end
+  }
+  function clock(t){var h=+t.slice(0,2),m=t.slice(3);if(m==='00'&&h%12===0)return h?'Noon':'midnight';return (h%12||12)+(m==='00'?'':':'+m)+(h<12?'\u00a0AM':'\u00a0PM')}
+  function label(d,now){
+    if(d===now.d)return now.m>=1020?'Tonight':'Today';
+    if(d===shift(now.d,1))return 'Tomorrow';
+    var t=new Date(d+'T12:00:00Z');return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getUTCDay()]+' '+t.getUTCDate();
+  }
+  function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
+  function row(e,now){
+    var li=el('li'),a=el('a'),l=el('span'),r=el('span'),tg=el('span','tg'),t;
+    a.href=e.u;a.target='_blank';a.rel='noopener noreferrer';
+    if(e.s){t=el('time','',clock(e.s));t.dateTime=e.d+'T'+e.s}else t=el('span','tba','Time TBA');
+    l.appendChild(t);if(e.e)l.appendChild(el('small','','to '+clock(e.e)));
+    r.appendChild(el('b','',e.n));r.appendChild(el('span','at',e.b+' \u00b7 '+e.a));
+    if(e.t)r.appendChild(el('span','ln',e.t));
+    if(e.e&&e.d===now.d&&now.m>=mins(e.s))tg.appendChild(el('i','now','On now'));
+    if(e.c)tg.appendChild(el('i','',e.c));if(e.g)tg.appendChild(el('i','',e.g));
+    r.appendChild(tg);a.appendChild(l);a.appendChild(r);
+    a.insertAdjacentHTML('beforeend','<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+    li.appendChild(a);return li;
+  }
+  function draw(){
+    var now=orlando(),by={},ds=[],last=shift(now.d,DAYS-1);
+    data.events.forEach(function(e){
+      if(e.d<now.d||e.d>last||e.d>data.until||over(e,now))return;
+      if(!by[e.d]){by[e.d]=[];ds.push(e.d)}by[e.d].push(e);
+    });
+    sec.hidden=!ds.length;if(!ds.length)return;
+    if(!by[pick]){pick=ds[0];all=false}
+    days.textContent='';
+    ds.forEach(function(d){
+      var b=el('button','pill',label(d,now));b.type='button';b.setAttribute('aria-pressed',d===pick);
+      b.onclick=function(){pick=d;all=false;draw();var s=days.querySelector('[aria-pressed=true]');s.focus({preventScroll:true});days.scrollTo({left:s.offsetLeft-days.offsetLeft-60,behavior:'smooth'})};
+      days.appendChild(b);
+    });
+    list.textContent='';
+    if(!by[now.d]&&pick===ds[0])list.appendChild(el('p','done',(now.m>=1020?'That\u2019s it for tonight. ':'Nothing on the list today. ')+'Here\u2019s what\u2019s next.'));
+    var evs=by[pick],ul=el('ul','evs'),cut=!all&&evs.length>CAP+1;
+    (cut?evs.slice(0,CAP):evs).forEach(function(e){ul.appendChild(row(e,now))});
+    list.appendChild(ul);
+    if(cut){
+      var m=el('button','btn quiet more','Show '+(evs.length-CAP)+' more');m.type='button';
+      m.onclick=function(){all=true;draw();list.querySelectorAll('.evs a')[CAP].focus()};list.appendChild(m);
+    }
+  }
+  fetch('/events.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){data=j;draw()}).catch(function(){sec.hidden=true});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&data)draw()});
+
+  // Posts: newest six that have gone out on Instagram.
+  var n=0;Array.prototype.forEach.call(document.querySelectorAll('.posts li'),function(li){
+    var f=li.getAttribute('data-from');li.hidden=n>=6||!!f&&Date.now()<Date.parse(f);if(!li.hidden)n++;
+  });
 })();
 </script>
 </body>
