@@ -14,43 +14,72 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://joinstrut.app/img/icon.png">
 <meta name="twitter:card" content="summary">
+<link rel="preload" href="/fonts/mona-sans-wide-latin-850.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/look/sign-body.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="icon" type="image/png" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
 <style>
+/* Headlines are Mona Sans Wide, the same type as our posts. It is our own copy, so nothing loads from anyone else. License: /fonts/mona-sans-LICENSE.txt */
+@font-face{font-family:"Mona Wide";src:url(/fonts/mona-sans-wide-latin-850.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --ink:#0B1014; --card:#1A2128; --slate:#2A343C; --mist:#9AA7B0; --bone:#F3EEE6;
   --comb:#F3174E; --comb-l:#FF5C7D; --neon:#32ECF6; --online:#3DDC97;
-  --sky-top:#2a1f3d; --sky-glow:.28;
+  --cw:calc(100vw - 40px);
   /* The app's own type: SF Pro for text, SF Pro Expanded for display. On the web that is the system font. */
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Segoe UI",Roboto,sans-serif;
+  --wide:"Mona Wide",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Arial Black",sans-serif;
 }
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:40;background:#fff;color:#0B1014;padding:8px 14px;border-radius:10px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.5 var(--text);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:58px}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.5 var(--text);-webkit-text-size-adjust:100%;overflow-x:clip}
 a{color:var(--neon)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--neon);outline-offset:2px;border-radius:8px}
 .wrap{max-width:620px;margin:0 auto;padding:0 20px}
 .disp,h1,h2,h3{font-family:var(--text);font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
-h2{font-size:clamp(28px,8vw,40px)}
 p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--comb);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 0 1px #ffffff22 inset,0 10px 30px -8px var(--comb)}
 .btn:active{transform:translateY(1px)}
 .btn.quiet{background:transparent;color:var(--bone);box-shadow:0 0 0 1.5px var(--slate) inset}
 .btn.sm{min-height:40px;padding:0 16px;font-size:15px}
 
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));transition:background .2s,box-shadow .2s}
-.bar.stuck{background:#0B1014;box-shadow:0 1px 0 #ffffff1a}
-.bar .brand{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--bone);text-decoration:none}
-.bar img{width:34px;height:34px;border-radius:9px}
+/* Poster type. --k is how wide the longest line is, in ems, so every headline runs edge to edge. */
+.huge{font:850 calc(var(--cw)/var(--k))/.9 var(--wide);font-stretch:normal;letter-spacing:-.03em;text-transform:uppercase}
+.huge span{display:block;white-space:nowrap}
 
-.hero{position:relative;margin-top:-58px;padding-top:92px;padding-bottom:36px;
-  background:radial-gradient(120% 40% at 50% 100%,rgba(243,23,78,var(--sky-glow)),transparent 70%),linear-gradient(var(--sky-top),var(--ink) 70%)}
-.hero h1{font-size:clamp(48px,14.5vw,80px);max-width:9ch;text-wrap:balance}
-.hero .sub{margin-top:16px;font-size:18px;color:#d8d3cb;max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.beta{margin-top:14px;font-size:14px;color:var(--mist)}
+.bar{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;transition:background .25s}
+.bar.past{background:var(--ink)}
+.bar .brand{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none;min-height:44px}
+.bar img{width:34px;height:34px;border-radius:9px;margin-right:0;transition:opacity .25s,margin .25s}
+.bar:not(.past) img{opacity:0;margin-left:-44px}
+.bar .btn{transition:opacity .25s,visibility .25s}
+.bar:not(.past) .btn{opacity:0;visibility:hidden}
+
+/* The sign */
+.hero{position:relative;margin-top:-60px;min-height:max(600px,100svh);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:radial-gradient(90% 46% at 50% 38%,#0d2027 0,transparent 100%),#07090d}
+.hero:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:46%;pointer-events:none;background:linear-gradient(transparent,#07090dcc 45%,var(--ink))}
+.sign{position:relative;aspect-ratio:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sign img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-select:none;user-select:none}
+.sign .wet{inset:88.3% 0 auto;height:auto}
+.sign .s0{opacity:.9}
+.sign.one{position:absolute;z-index:-2;left:50%;bottom:calc(302px + var(--cw)/6.2*.03 - var(--s)*.115);width:var(--s);--s:min(128vw,calc((max(600px,100svh) - 362px)*1.25),760px);margin-left:calc(var(--s)*-.5)}
+.hero .copy{padding:0 20px 26px;width:100%}
+.hero h1{--k:6.2}
+.hero .sub{margin-top:14px;font-size:18px;line-height:1.4;color:#e6e1d9;max-width:30ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px}
+.beta{margin-top:12px;font-size:14px;color:var(--mist)}
+.tick{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px;text-underline-offset:5px;text-decoration-thickness:2px}
+.tick[hidden]{display:none}
+/* Two blinks, then it holds. After that the comb hiccups once in a while, like an old sign. */
+@keyframes strike{0%{opacity:0}16%{opacity:0}18%{opacity:.85}24%{opacity:.08}56%{opacity:.06}58%{opacity:1}64%{opacity:.3}78%{opacity:.35}80%,100%{opacity:1}}
+@keyframes hiccup{0%,95.5%{opacity:1}96%{opacity:.25}97%{opacity:.3}97.4%{opacity:1}98.6%{opacity:1}98.8%{opacity:.4}99.3%,100%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .sign.go .s1,.sign.one .s1{animation:strike 1.25s linear .25s both}
+  .sign.go .s2,.sign.one .s2{animation:strike .95s linear 1.15s both,hiccup 13s linear 6s infinite}
+  .sign.hold img{animation:none!important}
+  .hero h1{animation:strike .95s linear .9s both}
+}
 
 /* One drawn phone, used for every app picture and for the demo. Everything is sized from --w, the width of the glass. */
 .phone{--u:calc(var(--w)/402);position:relative;flex:none;width:calc(var(--w) + 30*var(--u));margin:0;padding:calc(15*var(--u));border-radius:calc(77*var(--u));
@@ -346,131 +375,154 @@ p{margin:0}
 @media (max-width:350px){.hd{flex-wrap:wrap}.tabs{left:4px;right:4px;padding:4px 2px}.tabs button{letter-spacing:-.03em}.pbar{gap:5px}.pbar .msg .i{display:none}}
 @media (prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation:none!important}}
 
+
 /* page sections */
-/* A swipeable row on a phone, an overlapping, tilted set on a computer. A slot with nothing in it is hidden and takes no room. */
-.phones{--w:min(76vw,310px);display:flex;align-items:flex-start;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px -20px 0;padding:6px calc(50vw - var(--w)*.5373) 54px}
-.phones::-webkit-scrollbar{display:none}
-.phones .phone{scroll-snap-align:center}
-.phones [hidden]{display:none}
-.phones:not(:has(.phone:not([hidden]))){display:none}
-@media (min-width:620px){.phones{--w:252px;justify-content:center;margin-inline:0;padding-inline:4px}.phones:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){justify-content:flex-start}}
-.pr{display:grid;grid-template-columns:38px 1fr;gap:0 14px}.pr>.i{width:38px;height:38px;padding:8px;border-radius:12px;background:#32ecf624;color:var(--neon)}.pr p{grid-column:2}.pr h3{align-self:center}
-section{padding:60px 0 0}
-section h2{text-wrap:balance}
-.lead{margin-top:12px;color:#d8d3cb;max-width:36ch}
-.coming{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--slate)}
-.coming li{padding:14px 0;border-bottom:1px solid var(--slate)}
-.coming b{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
-.coming span{display:block;color:var(--mist);font-size:15px}
-.tag2{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:#ffffff14;color:var(--mist)}
-.promises{margin-top:22px;border-top:1px solid var(--slate)}
-.pr{padding:18px 0;border-bottom:1px solid var(--slate)}
-.pr h3{font-size:22px}.pr p{margin-top:6px;color:var(--mist);font-size:16px}
-.links{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 22px}
-.steps{margin:24px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px}
-.steps li:before{content:counter(s);width:44px;height:44px;border-radius:50%;border:2px solid var(--neon);display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--neon);box-shadow:0 0 14px -3px var(--neon)}
-.steps b{display:block}.steps span{color:var(--mist);font-size:15px}
-.cap{margin-top:18px;font-size:15px;color:var(--mist)}
-.qs{margin-top:20px}
+section{padding:84px 0 0}
+.lead{margin-top:18px;font-size:19px;line-height:1.4;color:#e6e1d9;max-width:32ch;text-wrap:balance}
+.links{margin-top:22px;display:flex;flex-wrap:wrap;gap:4px 24px}.links a{display:inline-flex;align-items:center;min-height:44px}
+
+/* each line runs edge to edge */
+#out .in1{color:var(--neon);font-size:calc(var(--cw)/var(--k));margin-top:.04em}
+
+/* A photo that runs off the page, with the headline standing on it */
+.pic{display:block;width:100%;height:auto}
+.shot .ph1{position:relative;overflow:hidden}
+.shot .ph1:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#0b1014b3 60%,var(--ink))}
+.shot .txt{position:relative;z-index:1;padding:0 20px;margin-top:calc(var(--up,1)*var(--cw)/var(--k)*-.9)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.shot .pic{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{transform:scale(1.1)}to{transform:none}}}}
+.looks1{margin-top:16px;font:850 21px/1.3 var(--wide);letter-spacing:-.02em;color:var(--neon);max-width:18em}
+
+.try{padding-top:92px}
+.try .side1{margin-top:18px}
+.hint+.hint{margin-top:8px}
+
+.pr{padding:20px 0;border-top:1px solid var(--slate)}
+.pr h3{font:850 23px/1.12 var(--wide);letter-spacing:-.025em}
+.pr p{margin-top:7px;color:var(--mist);font-size:16px;line-height:1.45}
+.promises{margin-top:30px}
+
+/* The one block of flat color */
+#free{margin-top:92px;padding:60px 20px 64px;background:var(--comb);color:#0B1014}
+#free p{margin-top:22px;font-size:18px;line-height:1.42;font-weight:600;max-width:36ch}
+
+#join{padding-top:0}
+.steps{margin:28px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:58px 1fr;padding:16px 0;border-top:1px solid var(--slate)}
+.steps li:before{content:counter(s);font:850 44px/.95 var(--wide);letter-spacing:-.04em;color:var(--neon)}
+.steps b{display:block;font-size:19px;line-height:1.3}.steps span{display:block;margin-top:3px;color:var(--mist);font-size:16px;line-height:1.4}
+
+.qs{margin-top:26px}
 details{border-bottom:1px solid var(--slate)}
 details:first-of-type{border-top:1px solid var(--slate)}
-summary{list-style:none;cursor:pointer;padding:18px 28px 18px 0;font-weight:700;position:relative}
+summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:700;font-size:18px;line-height:1.35;position:relative}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";position:absolute;right:2px;top:14px;font-size:26px;font-weight:400;color:var(--neon)}
+summary:after{content:"+";position:absolute;right:2px;top:11px;font-size:28px;font-weight:400;color:var(--neon)}
 details[open] summary:after{content:"\2013"}
-details p{padding:0 0 16px;color:#d8d3cb;font-size:16px}
-.final{padding:68px 0 36px}
-.final h2{font-size:clamp(36px,11vw,56px)}
-footer{border-top:1px solid var(--slate);padding:28px 0 120px;color:var(--mist);font-size:14px}
+details p{padding:0 0 18px;color:#d8d3cb;font-size:16px;max-width:64ch}
+
+.final{position:relative;overflow:hidden;margin-top:70px;padding:20px 20px 64px;background:radial-gradient(90% 60% at 50% 32%,#0d2027 0,transparent 100%),linear-gradient(var(--ink),#07090d 30%,var(--ink))}
+.final .in{position:relative;z-index:1}
+.sign.two{width:min(100%,430px);margin:0 auto -34px}
+.final h2{--k:7}
+.final .fine{margin-top:12px;font-size:14px;color:var(--mist);max-width:58ch}
+footer{border-top:1px solid var(--slate);padding:28px 0 48px;color:var(--mist);font-size:14px}
 footer .row2{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:14px}
 footer a{color:var(--bone)}footer p+p{margin-top:10px}
 .soc{display:flex;gap:2px;list-style:none;margin:0 0 14px -11px;padding:0}.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--bone);text-decoration:none}.soc a:hover{color:var(--neon)}.soc a:focus-visible{outline:3px solid #32ECF6;outline-offset:2px}.soc svg{width:22px;height:22px;display:block}
-.sticky{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;transform:translateY(140%);transition:transform .35s ease}
-.sticky.on{transform:none}
-.sticky .btn{width:100%;max-width:596px;margin:0 auto;display:flex}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.prog i{animation:none;transform:none}}
 
-.hero h1{max-width:8.5ch}
-.hero .sub{max-width:30ch;font-size:17px}
-.cta{margin-top:18px}.beta{margin-top:12px}
+/* Tonight in Orlando: the list comes from /events.json */
+#tonight{padding-top:56px}
+#tonight .days{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:22px -20px 0;padding:0 20px}
+#tonight .days::-webkit-scrollbar{display:none}
+#tonight .days .pill{min-height:48px;padding:0;border:0;border-radius:0;background:none;font:850 19px/1 var(--wide);letter-spacing:-.02em;color:var(--mist);box-shadow:inset 0 -3px transparent}
+#tonight .days .pill[aria-pressed=true]{color:var(--bone);box-shadow:inset 0 -4px var(--comb)}
+.evs{margin:0;padding:0;list-style:none;border-top:1px solid var(--slate)}
+.evs li{border-bottom:1px solid var(--slate)}
+.evs a{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 12px;padding:18px 0;color:inherit;text-decoration:none}
+.evs time,.evs .tba{white-space:nowrap;font:850 17.5px/1.36 var(--wide);letter-spacing:-.02em;color:var(--neon)}
+.evs small{display:block;margin-top:4px;font-size:13px;font-weight:400;line-height:1.3;color:var(--mist)}
+.evs b{display:block;font:850 21px/1.14 var(--wide);letter-spacing:-.025em;overflow-wrap:break-word}
+.evs .at{display:block;font-size:16px;font-weight:600;margin-top:6px}
+.evs .ln{display:block;font-size:15px;line-height:1.4;color:var(--mist);margin-top:3px}
+.evs .tg{display:block;margin-top:5px;font-size:14px;font-weight:600;color:#d8d3cb}
+.evs .tg:empty{display:none}
+.evs .tg i{font-style:normal}.evs .tg i+i:before{content:"\00a0\00b7  "}
+.evs .tg .now{color:var(--neon)}
+.evs .go{display:none}
+.evs a:hover b{color:var(--neon)}
+#tonight .done{margin:18px 0;color:#d8d3cb}
+#tonight .more{margin-top:16px;width:100%}
+#tonight .hint{margin-top:16px}
+
+/* Your posts: saved pictures, nothing loads from Instagram */
+.posts{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;list-style:none;margin:24px 0 0;padding:0 20px 4px}
+.posts::-webkit-scrollbar{display:none}
+.posts li{flex:0 0 min(68vw,300px)}.posts li[hidden]{display:none}
+.posts a{display:block;overflow:hidden}
+.posts a:focus-visible{outline-offset:-3px;border-radius:0}
+.posts img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+#posts .cta{margin-top:20px}
+
+@media (min-width:460px) and (max-width:899px){
+  :root{--cw:min(100vw - 40px,580px)}
+  .sign.one{--s:min(100vw,calc((max(600px,100svh) - 430px)*1.25),760px);bottom:calc(374px - var(--s)*.115)}
+  .shot .txt,.hero .copy,#free>*,.final .in{max-width:620px;margin-inline:auto}.hero .copy{padding-inline:20px}
+  .shot .ph1{max-height:86vh}.shot .ph1 .pic{height:86vh;object-fit:cover;object-position:50% 20%}
+}
 @media (min-width:900px){
-  .hero{padding-top:110px;padding-bottom:60px}
-  .wrap{max-width:1120px}
-  .hero{padding-top:84px}
-  .hero .herogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:72px;align-items:start}
-  .hero .copy{padding-top:62px;position:sticky;top:76px}
-  .hero h1{font-size:104px;max-width:7ch}
-  .hero .sub{font-size:20px;max-width:26ch}
+  .wrap{max-width:1240px;padding:0 40px}
+  .bar{padding:0 40px}
+  .hero{min-height:max(620px,100vh)}
+  .sign.one{--s:min(104vh,66vw,1050px);left:auto;right:max(-4vw,-60px);bottom:auto;top:calc(50vh - var(--s)*.52);margin:0}
+  .hero:after{height:26%;background:linear-gradient(transparent,var(--ink))}
+  .hero .copy{padding:0 40px 44px;max-width:none}
+  .hero h1{font-size:min(11.2vw,21vh)}
+  .hero .sub{font-size:22px;margin-top:20px}
+  section{padding-top:130px}
+  .lead{font-size:22px}
+  .shot{display:grid;grid-template-columns:56vw minmax(0,1fr);align-items:stretch;margin-top:130px;padding-top:0}
+  .shot .ph1{grid-row:1;min-height:max(660px,100vh)}.shot .ph1 .pic{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 25%}
+  .shot .ph1:after{display:none}.shot .ph1{--fade:linear-gradient(90deg,#000 60%,#0006 86%,transparent 99%);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+  .shot .txt{grid-row:1;grid-column:2;align-self:center;margin:0 0 0 -11vw;padding:80px 40px 80px 0}
+  .shot .txt>:not(.huge){margin-left:11vw;padding-left:44px}
+  .shot .huge{--cw:calc(55vw - 40px)}
+  .shot.flip{grid-template-columns:minmax(0,1fr) 56vw}
+  .shot.flip .ph1{grid-column:2}.shot.flip .ph1{--fade:linear-gradient(-90deg,#000 60%,#0006 86%,transparent 99%)}
+  .shot.flip .txt{grid-column:1;margin:0 -11vw 0 0;padding:80px 0 80px 40px}
+  .shot.flip .txt>:not(.huge){margin:22px 11vw 0 0;padding:0 44px 0 0}
+  .looks1{font-size:25px}
+
+  #tonight{padding-top:110px}
+  #tonight .hd1{display:flex;align-items:end;justify-content:space-between;gap:40px}#tonight .huge{--cw:min(58vw,760px)}
+  #tonight .days{margin-inline:0;padding-inline:0;gap:34px;margin-top:34px}#tonight .days .pill{font-size:23px;min-height:56px;cursor:pointer}
+  .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+  .evs a{height:100%;padding:24px 0;grid-template-columns:124px minmax(0,1fr)}.evs b{font-size:25px}.evs time,.evs .tba{font-size:23px}
+  #tonight .more{width:auto}
+
+  #out .huge{--cw:min(100vw - 80px,1160px)}
   /* the whole phone fits the window, tab bar included */
   .phone.live{--h:clamp(620px,calc(100vh - 116px),800px);--w:calc(var(--h)/2.12);margin:0 auto}
   .live .glass{height:var(--h)}
+  .try{padding-top:150px}
+  .try .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 44px;align-items:center;max-width:1400px}
+  .try .huge{--cw:min(30vw - 60px,400px);align-self:end}
+  .try .huge,.try .lead{grid-column:1}.try .lead{align-self:start}
+  .try .phone{grid-column:2;grid-row:1/span 2}
+  .try .side1{grid-column:3;grid-row:1/span 2;margin:0;max-width:340px}.try .tablead{font-size:20px;line-height:1.4;min-height:7em;margin:0}
 
-  h2{font-size:clamp(42px,4.1vw,52px)}.final h2{font-size:72px}
-  section{padding-top:110px}
-  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start}
-  .split>*{grid-column:1}#pricing{position:absolute}
-  .split>.side{grid-column:2;grid-row:1/span 4;margin-top:0}
-  .lead{font-size:20px}
-  #want{align-items:center;grid-template-rows:1fr auto auto 1fr}
-  #want h2{grid-row:2;font-size:clamp(68px,6.6vw,84px)}#want .lead{grid-row:3;margin-top:22px}
-  #want .hint{grid-row:4;align-self:start;margin-top:22px}
-  #free:not(:has(.phone:not([hidden]))) .lead{grid-column:2;grid-row:1;margin-top:0}
-  #private{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}
-  #private .phones{position:sticky;top:84px}
-
-  .phones{--w:min(300px,calc((100vh - 190px)/2.174));justify-content:center;gap:0;overflow:visible;padding:14px 0 40px}
-  .phones .phone{transition:transform .35s var(--glide)}
-  /* all lean the same way, each a step lower, and overlap only at the frame, so no screen is covered */
-  .phones .phone:nth-child(1 of :not([hidden])){transform:rotate(4deg)}
-  .phones:has(.phone:not([hidden])~.phone:not([hidden])){--w:min(264px,calc((100vh - 230px)/2.174),calc(24vw - 40px))}
-  .phones .phone:nth-child(2 of :not([hidden])){z-index:2;margin:52px 0 0 -8px;transform:rotate(4deg)}
-  .phones .phone:nth-child(3 of :not([hidden])){z-index:3;margin:104px 0 0 -8px;transform:rotate(4deg)}
-  .phones .phone:hover{z-index:4;transform:none!important}
-  /* three need the whole width to stay readable, so they get their own row */
-  .split:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){display:block}
-  .phones:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){--w:min(290px,calc((100vw - 120px)/3.5));justify-content:center;margin-top:34px}
-}
-/* Tonight in Orlando: the list comes from /events.json */
-#tonight .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:20px -20px 0;padding:8px 20px}
-#tonight .days::-webkit-scrollbar{display:none}
-#tonight .days .pill{min-height:44px;padding:0 17px;font-size:15px}
-#tonight .days .pill[aria-pressed=true]{background:var(--comb);border-color:var(--comb);color:#fff}
-.evs{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--slate)}
-.evs li{border-bottom:1px solid var(--slate)}
-.evs a{display:grid;grid-template-columns:74px minmax(0,1fr) 18px;gap:0 14px;padding:16px 0;color:inherit;text-decoration:none}
-.evs time,.evs .tba{font-weight:800;font-size:18px;line-height:1.3;color:var(--neon)}
-.evs small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.3;color:var(--mist)}
-.evs b{display:block;font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
-.evs .at{display:block;font-size:15px;margin-top:3px}
-.evs .ln{display:block;font-size:15px;line-height:1.4;color:var(--mist);margin-top:5px}
-.evs .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.evs .tg:empty{display:none}
-.evs .tg i{font-style:normal;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:#ffffff14;color:#d8d3cb}
-.evs .tg .now{background:#32ecf624;color:var(--neon);box-shadow:0 0 12px -4px var(--neon)}
-.evs .go{align-self:center;width:18px;height:18px;color:var(--mist)}
-.evs a:hover b,.evs a:hover .go{color:var(--neon)}
-#tonight .done{margin-top:18px;color:#d8d3cb}
-#tonight .more{margin-top:16px;width:100%}
-#tonight .hint{margin-top:16px}
-/* Your posts: saved pictures, nothing loads from Instagram */
-.posts{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;list-style:none;margin:26px -20px 0;padding:4px 20px 10px}
-.posts::-webkit-scrollbar{display:none}
-.posts li{flex:0 0 min(62vw,250px)}.posts li[hidden]{display:none}
-.posts a{display:block;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #ffffff1f}
-.posts img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-#posts .cta{margin-top:18px}
-@media (min-width:900px){
-  #tonight .days{margin-inline:0;padding-inline:0}
-  .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
-  .evs a{height:100%}
-  #tonight .more{width:auto}
-  #posts .top{display:flex;align-items:end;justify-content:space-between;gap:32px}#posts .top .cta{margin:0;flex:none}
-  .posts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:0}
-  .posts a{transition:transform .25s var(--glide),box-shadow .25s}
-  .posts a:hover{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--neon),0 0 26px -6px var(--neon)}
-}
-@media (prefers-reduced-motion:reduce){.posts a:hover{transform:none}}
+  .promises{margin-top:26px}.pr h3{font-size:25px}
+  #free{margin-top:130px;padding:96px 40px 100px}
+  #free .in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:end}#free .huge{--cw:min(56vw,760px)}#free p{font-size:20px;margin:0}
+  #join{margin-top:0}
+  #posts .top{display:flex;align-items:end;justify-content:space-between;gap:32px}#posts .huge{--cw:min(52vw,640px)}
+  .posts{padding:0;margin-top:40px}.posts li{flex:1 1 0}
+  .posts img{transition:transform .35s var(--glide)}.posts a:hover img{transform:scale(1.05)}
+  #faq .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}#faq .huge{--cw:min(40vw,500px);position:sticky;top:90px}.qs{margin:0}
+  .final{margin-top:130px;padding:0 40px 100px;min-height:92vh;display:flex;align-items:end}
+  .final .in{width:100%}.final h2{font-size:min(12.4vw,22vh)}
+  .sign.two{position:absolute;right:0;top:0;width:min(84vh,56vw);margin:0}
+  }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.prog i{animation:none;transform:none}.posts a:hover img{transform:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Strut", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS", "url": "https://joinstrut.app/", "description": "For gay, bi, trans and queer men who know what they want. See who's near, see who's out, and make your move. Free, no ads. iPhone beta in Orlando, 100 spots, 18 and older.", "image": "https://joinstrut.app/img/icon.png", "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Gay, bi, trans and queer men, 18 and older, starting in Orlando. Looking for chat, dates, friends, networking, a relationship or right now? Say so, and filter by it. No judgment."}},
 
@@ -494,18 +546,45 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 
 <main id="main">
 <div class="hero">
-  <div class="wrap herogrid">
-    <div class="copy">
-    <h1>New cock in town.</h1>
-    <p class="sub">You know what you want. See who's near, see who's out, and make your move. Free for gay, bi, trans and queer men. No ads.</p>
+  <div class="sign one" aria-hidden="true"><img class="s0" src="/img/look/sign-off.webp" alt="" width="1000" height="1000" decoding="async"><img class="s1 wet" src="/img/look/sign-floor.webp" alt="" width="700" height="350" decoding="async"><img class="s1" src="/img/look/glow-body.webp" alt="" width="440" height="440" decoding="async"><img class="s1" src="/img/look/sign-body.webp" alt="" width="1080" height="1080" decoding="async"><img class="s2" src="/img/look/glow-comb.webp" alt="" width="440" height="440" decoding="async"><img class="s2" src="/img/look/sign-comb.webp" alt="" width="1080" height="1080" decoding="async"></div>
+  <div class="copy">
+    <h1 class="huge" aria-label="New cock in town."><span>New cock</span><span>in town.</span></h1>
+    <p class="sub">The app for gay, bi, trans and queer men. See who's out. Make your move.</p>
     <div class="cta">
       <a class="btn" href="/join/">Get the beta</a>
-      <a class="btn quiet" href="#join">How to join</a>
+      <a class="tick" id="tick" href="#tonight" hidden></a>
     </div>
     <p class="beta">iPhone beta. Orlando. 100 spots. 18 and older.</p>
-    </div>
+  </div>
+</div>
 
-    <div class="stage">
+<div class="wrap">
+  <section id="tonight" hidden>
+    <div class="hd1"><h2 class="huge" style="--k:6.35"><span id="when">Tonight in</span> <span>Orlando.</span></h2>
+    <p class="lead">Pick your spot. Then pick your guy.</p></div>
+    <div class="days" role="group" aria-label="Pick a day"></div>
+    <div class="list"></div>
+    <p class="hint">Tap one for its page. Times can change, so check before you go. These are the bars' events, not ours.</p>
+  </section>
+
+  <section id="out">
+    <h2 class="huge" style="--k:6.03"><span>Come out.</span> <span class="in1" style="--k:8.69">Or come over.</span></h2>
+  </section>
+</div>
+
+<section id="want" class="shot">
+  <div class="ph1"><img class="pic" src="/img/look/floor.webp" srcset="/img/look/floor-720.webp 720w, /img/look/floor.webp 1120w" sizes="(min-width:900px) 56vw, 100vw" width="1120" height="1400" loading="lazy" decoding="async" alt="Two shirtless men grin at each other, foreheads touching, on a packed dance floor."></div>
+  <div class="txt">
+    <h2 class="huge" style="--k:6.35"><span>Say what</span> <span>you want.</span></h2>
+    <p class="lead">Want him for tonight? Say so. Want him for good? Say that too.</p>
+    <p class="looks1">Chat. Dates. Friends. Networking. A relationship. Right now.</p>
+  </div>
+</section>
+
+<div class="try" id="demo">
+  <div class="wrap">
+    <h2 class="huge" style="--k:5.4"><span>Go on,</span> <span>touch it.</span></h2>
+    <p class="lead">This is Strut. Tap anything.</p>
     <div class="phone live"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><div class="glass">
     <div class="app" id="app" role="group" aria-label="Demo of the Strut app. Tap around.">
       <div class="sb" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 66 12"><path d="M0 8.6Q0 8 .6 8H2.4Q3 8 3 8.6V11.4Q3 12 2.4 12H.6Q0 12 0 11.4ZM4.7 6.1Q4.700 5.500 5.300 5.500H7.100Q7.700 5.500 7.700 6.100V11.400Q7.700 12 7.100 12H5.300Q4.700 12 4.700 11.400ZM9.400 3.400Q9.400 2.800 10 2.800H11.800Q12.400 2.800 12.400 3.400V11.400Q12.400 12 11.800 12H10Q9.400 12 9.400 11.400ZM14.100.6Q14.100 0 14.700 0H16.500Q17.100 0 17.100.6V11.400Q17.100 12 16.500 12H14.700Q14.100 12 14.100 11.400Z"/><path d="M30 2.300a10 10 0 0 1 6.900 2.700l.9-1a11.300 11.300 0 0 0-15.600 0l.9 1A10 10 0 0 1 30 2.300ZM30 5.900a6.400 6.400 0 0 1 4.300 1.700l.9-1a7.700 7.700 0 0 0-10.400 0l.9 1A6.400 6.400 0 0 1 30 5.900ZM30 9.200a3.200 3.200 0 0 0-2 .8l2 2 2-2a3.200 3.200 0 0 0-2-.8Z"/><rect x="42.500" y=".5" width="20" height="11" rx="3.400" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="44" y="2" width="17" height="8" rx="2.100"/><path d="M63.800 4v4a2 2 0 0 0 0-4Z" opacity=".5"/></svg></div>
@@ -515,83 +594,60 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
       <div class="toast" id="toast" role="status"></div>
     </div>
     <span aria-hidden="true" class="cam"></span><span aria-hidden="true" class="glare"></span></div></div>
-    <p class="tablead" id="tablead" aria-live="polite"></p>
-    <p class="hint">Everyone in this demo is made up, and the photos are AI-made. The bars are real places, but who is at them is made up too. Real people only show on the map if they choose to.</p>
-    <p class="hint">Looking together? Couples get one shared profile with two logins. Either of you can leave any time.</p>
+
+    <div class="side1">
+      <p class="tablead" id="tablead" aria-live="polite"></p>
+      <p class="hint">Everyone in this demo is made up, and the photos are AI-made. The bars are real, but who is at them is made up too. Real people only show on the map if they choose to.</p>
     </div>
   </div>
 </div>
 
-<div class="wrap">
-  <section id="tonight" hidden>
-    <h2>Tonight in Orlando.</h2>
-    <p class="lead">Find what's on, pick your spot, make plans with queer guys.</p>
-    <div class="days" role="group" aria-label="Pick a day"></div>
-    <div class="list"></div>
-    <p class="hint">Tap one for its page. Times can change, so check before you go. These are the bars' events, not ours.</p>
-  </section>
-
-  <section id="want" class="split">
-    <h2>Say what you want.</h2>
-    <p class="lead">Want him for tonight? Say so. Want him for good? Say that too. Chat, dates, friends, networking, a relationship or right now: put it on your profile and filter by it.</p>
-    <div class="phones side" tabindex="0" role="group" aria-label="The Strut app">
-      <figure class="phone" data-slot="nearby" hidden></figure>
-      <figure class="phone" data-slot="photo"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/img/154/selfie.webp" width="804" height="1748" loading="lazy" decoding="async" alt="A chat in Strut: Omid, verified, sends a shirtless gym selfie. A second photo stays blurred until you tap to view it."><span class="cam"></span><span class="glare"></span></span></figure>
-      <figure class="phone" data-slot="chat"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/img/154/chat.webp" width="804" height="1748" loading="lazy" decoding="async" alt="A chat in Strut: Danny, verified, asks where you are tonight, you say Southern Nights, and he is on his way."><span class="cam"></span><span class="glare"></span></span></figure>
-    </div>
-    <p class="hint">Demo people are made up and the photos are AI-made. Who is at which bar is made up too.</p>
-  </section>
-
-  <section id="private" class="split">
-    <h2>You be bold. We'll be careful.</h2>
-    <div class="phones side" tabindex="0" role="group" aria-label="Strut settings">
-      <figure class="phone" data-slot="visible"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/img/137/visible.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Strut settings, Visible: switches for Incognito, Hide my distance, My face on the map and Lurk mode."><span class="cam"></span><span class="glare"></span></span></figure>
-      <figure class="phone" data-slot="safety"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/img/142/safety.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Strut settings, Safety: App lock with Face ID, App icon, Unsend messages and tips for meeting up. Every safety tool is free, always."><span class="cam"></span><span class="glare"></span></span></figure>
-    </div>
+<section id="private" class="shot flip">
+  <div class="ph1"><img class="pic" src="/img/look/moto.webp" srcset="/img/look/moto-720.webp 720w, /img/look/moto.webp 1080w" sizes="(min-width:900px) 56vw, 100vw" width="1080" height="1296" loading="lazy" decoding="async" alt="A man with a tattooed arm leans on a motorcycle in an open jacket, arms crossed, under red and blue neon."></div>
+  <div class="txt">
+    <h2 class="huge" style="--k:5.4;--up:2"><span>You be</span> <span>bold.</span> <span>We’ll be</span> <span>careful.</span></h2>
     <div class="promises">
-      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.32 16.53 16.53 21.32Q16.06 21.79 15.39 21.79H8.61Q7.94 21.79 7.47 21.32L2.68 16.53Q2.21 16.06 2.21 15.39V8.61Q2.21 7.94 2.68 7.47L7.47 2.68Q7.94 2.21 8.61 2.21H15.39Q16.06 2.21 16.53 2.68L21.32 7.47Q21.79 7.94 21.79 8.61V15.39Q21.79 16.06 21.32 16.53ZM9.52 7.68Q8.6 6.76 7.68 7.68Q6.76 8.6 7.68 9.52L10.16 12L7.68 14.48Q6.76 15.4 7.68 16.32Q8.14 16.78 8.6 16.78Q9.06 16.78 9.52 16.32L12 13.84L14.48 16.32Q15.4 17.24 16.32 16.32Q17.24 15.4 16.32 14.48L13.84 12L16.32 9.52Q16.78 9.06 16.78 8.6Q16.78 8.14 16.32 7.68Q15.4 6.76 14.48 7.68L12 10.16Z"/></svg><h3>No ads.</h3><p>There are none in Strut right now, and nothing pops up asking you to upgrade.</p></div>
-      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 9C14.7 7.51 13.49 6.3 12 6.3C11.34 6.3 10.73 6.54 10.26 6.94L7.07 3.75C8.36 2.54 10.09 1.8 12 1.8C15.98 1.8 19.2 5.02 19.2 9C19.2 10.89 18.53 12.61 17.57 14.25L14.06 10.74C14.46 10.27 14.7 9.66 14.7 9ZM4.14 2.66 21.34 19.86Q22.08 20.6 21.34 21.34Q20.6 22.08 19.86 21.34L2.66 4.14Q1.92 3.4 2.66 2.66Q3.4 1.92 4.14 2.66ZM4.8 9C4.8 8.72 4.82 8.44 4.85 8.17L14.87 18.19C14.17 19.16 13.48 20.12 12.9 21.1Q12.45 21.6 12 21.6Q11.55 21.6 11.1 21.1C8.8 17.2 4.8 13.6 4.8 9Z"/></svg><h3>You choose what you share</h3><p>Your spot is rounded on your phone before it's sent, and others see a rounded distance unless you share more.</p></div>
-      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.6 16.8C22.6 19.78 20.18 22.2 17.2 22.2C14.22 22.2 11.8 19.78 11.8 16.8C11.8 13.82 14.22 11.4 17.2 11.4C20.18 11.4 22.6 13.82 22.6 16.8ZM14.3 6.7C14.3 9.3 12.2 11.4 9.6 11.4C7 11.4 4.9 9.3 4.9 6.7C4.9 4.1 7 2 9.6 2C12.2 2 14.3 4.1 14.3 6.7ZM11.12 13.54C10.6 14.51 10.3 15.62 10.3 16.8C10.3 18.47 10.89 20.01 11.88 21.2H1.6C1.71 16.87 5.25 13.4 9.6 13.4C10.12 13.4 10.62 13.45 11.12 13.54ZM14.29 15.24C14.04 15.7 13.9 16.23 13.9 16.8C13.9 18.62 15.38 20.1 17.2 20.1C17.77 20.1 18.3 19.96 18.76 19.71ZM20.5 16.8C20.5 14.98 19.02 13.5 17.2 13.5C16.63 13.5 16.1 13.64 15.64 13.89L20.11 18.36C20.36 17.9 20.5 17.37 20.5 16.8Z"/></svg><h3>Not feeling it? Block him.</h3><p>Blocking is free. Block or report anyone from their profile or a chat. There's no limit on how many.</p></div>
-      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.43 1.95Q15.51 4.33 19.98 4.75Q20.61 4.81 20.62 5.43Q20.87 17.59 12.33 22.22Q12 22.4 11.67 22.22Q3.13 17.59 3.38 5.43Q3.39 4.81 4.02 4.75Q8.49 4.33 11.57 1.95Q12 1.62 12.43 1.95ZM14.3 10.2C14.3 8.93 13.27 7.9 12 7.9C10.73 7.9 9.7 8.93 9.7 10.2C9.7 10.99 10.1 11.69 10.72 12.11L10.18 15.33Q10.17 15.37 10.17 15.4Q10.17 15.8 10.57 15.8H13.43Q13.46 15.8 13.49 15.79Q13.89 15.73 13.82 15.33L13.28 12.11C13.9 11.69 14.3 10.99 14.3 10.2Z"/></svg><h3>Your data isn't for sale</h3><p>We never sell it, and there is no ad software in the app. We count which features get used, without your name, and you can turn that off.</p></div>
-      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 7.2H14.7C16.3 7.2 17.6 8.5 17.6 10.1V18.7C17.6 20.3 16.3 21.6 14.7 21.6H4.9C3.3 21.6 2 20.3 2 18.7V10.1C2 8.5 3.3 7.2 4.9 7.2ZM9.3 2.4H19.1C20.7 2.4 22 3.7 22 5.3V13.9C22 15.5 20.7 16.8 19.1 16.8H19V10.1Q19 8.32 17.74 7.06Q16.48 5.8 14.7 5.8H6.4V5.3C6.4 3.7 7.7 2.4 9.3 2.4ZM11.9 12.8C11.9 11.64 10.96 10.7 9.8 10.7C8.64 10.7 7.7 11.64 7.7 12.8C7.7 13.62 8.17 14.33 8.85 14.67L8.29 17.52Q8.29 17.56 8.29 17.6Q8.29 18 8.69 18H10.91Q10.95 18 10.99 17.99Q11.38 17.92 11.31 17.52L10.75 14.67C11.43 14.33 11.9 13.62 11.9 12.8Z"/></svg><h3>Your photos stay yours</h3><p>They're used to show your profile and keep Strut safe. They are never used as training data.</p></div>
+      <div class="pr"><h3>No ads.</h3><p>None in Strut right now, and nothing pops up asking you to upgrade.</p></div>
+      <div class="pr"><h3>You choose what you share.</h3><p>Your spot is rounded on your phone before it's sent. Others see a rounded distance unless you share more.</p></div>
+      <div class="pr"><h3>Not feeling it? Block him.</h3><p>Block or report anyone. It's free, and there's no limit.</p></div>
+      <div class="pr"><h3>Your data isn't for sale.</h3><p>We never sell it, and the app has no ad software. We count which features get used, without your name. You can turn that off.</p></div>
+      <div class="pr"><h3>Your photos stay yours.</h3><p>They show your profile and keep Strut safe. They're never training data.</p></div>
     </div>
     <div class="links">
       <a href="/privacy.html">Read exactly what Strut stores</a>
       <a href="/terms.html">Community rules</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="join" class="split">
-    <h2>One link and you're in.</h2>
+<section id="free">
+  <span id="pricing"></span>
+  <div class="in">
+    <h2 class="huge" style="--k:7.15"><span>Nobody</span> <span>should pay</span> <span>to say hi.</span></h2>
+    <p>Messages, everyone nearby, who viewed you, basic filters, incognito and Plans are free right now. Blocking and every safety tool stay free, always. Strut VIP isn't on sale yet.</p>
+  </div>
+</section>
+
+<section id="join" class="shot">
+  <div class="ph1"><img class="pic" src="/img/look/doors.webp" srcset="/img/look/doors-720.webp 720w, /img/look/doors.webp 1080w" sizes="(min-width:900px) 56vw, 100vw" width="1080" height="1296" loading="lazy" decoding="async" alt="A silver bearded man in an open denim shirt tips his cowboy hat at the door of a bar."></div>
+  <div class="txt">
+    <h2 class="huge" style="--k:5.75;--up:2"><span>One link</span> <span>and</span> <span>you’re in.</span></h2>
     <p class="lead">No code to type. The link is your invite. iPhone only.</p>
-    <div class="side">
     <ol class="steps">
-      <li><div><b>Tap the link on your iPhone</b><span>It opens TestFlight, Apple's free app for beta apps. Install TestFlight if it asks, then tap Install for Strut.</span></div></li>
-      <li><div><b>Sign in with Apple</b><span>You can hide your email; Strut works fine with Apple's private relay address.</span></div></li>
-      <li><div><b>Lead with your best photo.</b><span>Add a profile photo. It goes live after an automatic check says it is fine, about a minute. If the check flags it or can't read it, a person looks first.</span></div></li>
+      <li><div><b>Tap the link on your iPhone</b><span>It opens TestFlight, Apple's free app for beta apps. Install that if it asks, then tap Install for Strut.</span></div></li>
+      <li><div><b>Sign in with Apple</b><span>You can hide your email.</span></div></li>
+      <li><div><b>Lead with your best photo</b><span>It goes live after an automatic check, about a minute. If the check flags it or can't read it, a person looks first.</span></div></li>
     </ol>
     <div class="cta"><a class="btn" href="/join/">Get the beta</a></div>
-    <p class="cap">The beta is capped at 100 people. Full already? If a friend gave you their code, tap "Have a friend's code?" on the Join screen and you're still in. Strut is a test build: things will change, and beta builds stop working after 90 days unless you update in TestFlight.</p>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="free" class="split">
-    <span id="pricing"></span>
-    <h2>Nobody should pay to say hi.</h2>
-    <p class="lead">Messages, everyone nearby, who viewed you, the basic filters, incognito and Plans are free right now. Blocking and every safety tool stay free, always. Strut VIP isn't on sale yet.</p>
-    <div class="phones side" tabindex="0" role="group" aria-label="The Strut app">
-      <figure class="phone" data-slot="plans" hidden></figure>
-      <figure class="phone" data-slot="story"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/img/154/story.webp" width="804" height="1748" loading="lazy" decoding="async" alt="A story in Strut: Marco, verified, smiling in his car, At Savoy, with quick replies and a box to reply privately."><span class="cam"></span><span class="glare"></span></span></figure>
-    </div>
-  </section>
-
-  <section id="posts">
-    <div class="top">
-      <div><h2>Follow the cock.</h2>
-      <p class="lead">There's more where these came from.</p></div>
-      <div class="cta"><a class="btn quiet" href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer">@join.strut on Instagram</a></div>
-    </div>
-    <ul class="posts" aria-label="Strut's posts">
+<section id="posts">
+  <div class="wrap top">
+    <h2 class="huge" style="--k:5.95"><span>Follow</span> <span>the cock.</span></h2>
+    <div class="cta"><a class="btn quiet" href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer">@join.strut on Instagram</a></div>
+  </div>
+  <ul class="posts" aria-label="Strut's posts">
       <li data-from="2026-12-30T00:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/hate-to-see-him-go.webp" width="560" height="700" loading="lazy" decoding="async" alt="Hate to see him go. So say something. He looked back. Opens Strut on Instagram."></a></li>
       <li data-from="2026-12-29T03:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/can-host.webp" width="560" height="700" loading="lazy" decoding="async" alt="Can host. He's staying in. You're coming over. Opens Strut on Instagram."></a></li>
       <li data-from="2026-12-28T17:15Z" hidden><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/sweat-it-out.webp" width="560" height="700" loading="lazy" decoding="async" alt="Sweat it out. Then take him home. Opens Strut on Instagram."></a></li>
@@ -604,11 +660,12 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
       <li><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/tired.webp" width="560" height="700" loading="lazy" decoding="async" alt="Tired of the grind? Meet guys nearby. Opens Strut on Instagram."></a></li>
       <li><a href="https://www.instagram.com/join.strut/" target="_blank" rel="noopener noreferrer"><img src="/img/posts/safety.webp" width="560" height="700" loading="lazy" decoding="async" alt="Safety isn't a perk. It's the point. Opens Strut on Instagram."></a></li>
     </ul>
-  </section>
+</section>
 
-  <section id="faq" class="split">
-    <h2>Go ahead, ask.</h2>
-    <div class="side qs">
+<section id="faq">
+  <div class="wrap">
+    <h2 class="huge" style="--k:6.2"><span>Go ahead,</span> <span>ask.</span></h2>
+    <div class="qs">
 <details><summary>Who is it for?</summary><p>Gay, bi, trans and queer men, 18 and older, starting in Orlando. Looking for chat, dates, friends, networking, a relationship or right now? Say so, and filter by it. No judgment.</p></details>
 
       <details><summary>Can someone find where I am?</summary><p>Not unless you share it. Your spot is rounded to about a third of a mile before it leaves your phone, and other people see a rounded distance. They see more only if you choose to share it: a spot you send in a chat, a check in or plan with Show me on, or your face on a rough spot on the map. You can hide your distance too. Your exact spot goes to another person only if you send it in a chat, and only to that chat.</p></details>
@@ -617,18 +674,25 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 
       <details><summary>How do couples work?</summary><p>Each partner has their own login. One invites the other with a code, and you share one profile that says it's a couple. You each keep your own profile too. Either of you can leave any time. The shared profile then closes and its chats go with it.</p></details>
 
+      <details><summary>What if the beta is full?</summary><p>The beta is capped at 100 people. Full? With a friend's code you're still in: tap "Have a friend's code?" on the Join screen. It's a test build. Things will change, and each build stops working after 90 days unless you update in TestFlight.</p></details>
+
       <details><summary>What's TestFlight?</summary><p>Apple's own free app for testing apps before they reach the App Store. Strut updates through it, and you can send feedback from it with a screenshot.</p></details>
 
       <details><summary>How do I delete my account?</summary><p>In the app: Me, Settings, Account, Delete account. Your profile, photos, location and the messages you sent are deleted right away.</p></details>
     </div>
-  </section>
-
-  <div class="final">
-    <h2>Your move.</h2>
-    <div class="cta"><a class="btn" href="/join/">Get the beta</a></div>
-    <p class="beta">iPhone beta. Orlando. 100 spots. 18 and older. Demo people are made up, and so is who is at each place. So are the guys in our posts.</p>
   </div>
+</section>
 
+<div class="final">
+  <div class="sign two" aria-hidden="true"><img class="s0" src="/img/look/sign-off.webp" alt="" width="1000" height="1000" decoding="async" loading="lazy"><img class="s1 wet" src="/img/look/sign-floor.webp" alt="" width="700" height="350" decoding="async" loading="lazy"><img class="s1" src="/img/look/glow-body.webp" alt="" width="440" height="440" decoding="async" loading="lazy"><img class="s1" src="/img/look/sign-body.webp" alt="" width="1080" height="1080" decoding="async" loading="lazy"><img class="s2" src="/img/look/glow-comb.webp" alt="" width="440" height="440" decoding="async" loading="lazy"><img class="s2" src="/img/look/sign-comb.webp" alt="" width="1080" height="1080" decoding="async" loading="lazy"></div>
+  <div class="in">
+    <h2 class="huge"><span>Your move.</span></h2>
+    <div class="cta"><a class="btn" href="/join/">Get the beta</a></div>
+    <p class="fine">The guys in our photos and posts are made up, and those pictures are <span style="white-space:nowrap">AI-made.</span></p>
+  </div>
+</div>
+
+<div class="wrap">
   <footer>
     <div class="row2">
       <a href="/support.html">Support</a>
@@ -647,7 +711,6 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 </div>
 </main>
 
-<div class="sticky" id="sticky"><a class="btn" href="/join/">Get the beta</a></div>
 
 <script>
 (function(){
@@ -830,13 +893,13 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 
   // ---- pieces
   function head(t,extra){return '<div class="hd"><h2 class="title">'+t+'</h2>'+(extra||'')+'<button class="round" data-eye aria-pressed="'+S.incog+'" aria-label="Who sees you">'+ic(S.incog?'incog':'eye')+'</button></div>'}
-  function face(p,extra){return '<span class="rf'+(p.story?' st':'')+'"><img src="'+IMG[p.id]+'" alt="" decoding="async">'+(extra||(p.on?ONL:''))+'</span>'}
+  function face(p,extra){return '<span class="rf'+(p.story?' st':'')+'"><img src="'+IMG[p.id]+'" alt="" decoding="async"'+(firstPaint?' loading="lazy"':'')+'>'+(extra||(p.on?ONL:''))+'</span>'}
   function vibe(v){return '<span class="vp">'+ic(VIBES[v])+'<span>'+v+'</span></span>'}
   function gt(p){var g=isGoing(p);if(S.mine&&S.mine.k==='here'&&S.mine.at===(p.here||(p.plan&&p.plan[0])))return '';return p.here||p.plan?'<button class="gt" data-too="'+p.id+'">'+ic(g?'check':'walk')+(g?'You\u2019re going':'Going too')+'</button>':''}
 
   function tileHTML(p,i,extra){
     return '<button class="tile'+(out(p)?' lit':'')+(extra||'')+'" data-person="'+p.id+'" style="--i:'+i+'" aria-label="'+p.n+', '+p.a+', '+p.d+(spot(p)?', '+(p.here?'at ':'planning ')+spot(p):'')+'">'+
-      photo(p,i>=9)+(p.couple?'<span class="duo">'+ic('couples')+'</span>':'')+(p.vibe&&OUTV.indexOf(p.vibe)>=0&&spot(p)?'<span class="mt">'+ic('cocktail')+'</span>':p.vibe&&INV.indexOf(p.vibe)>=0&&!spot(p)?'<span class="mt">'+ic('staying')+'</span>':'')+
+      photo(p,firstPaint||i>=9)+(p.couple?'<span class="duo">'+ic('couples')+'</span>':'')+(p.vibe&&OUTV.indexOf(p.vibe)>=0&&spot(p)?'<span class="mt">'+ic('cocktail')+'</span>':p.vibe&&INV.indexOf(p.vibe)>=0&&!spot(p)?'<span class="mt">'+ic('staying')+'</span>':'')+
       '<span class="cap">'+(spot(p)?'<span class="vp at">'+ic(p.here?'here':'planning')+'<span>'+(p.here?name(p.here):p.plan[1])+'</span></span>':p.vibe?vibe(p.vibe):'')+
       '<b>'+(p.on?ONL:'')+'<span>'+esc(p.n)+(p.couple?'':' <span>'+p.a+'</span>')+'</span>'+(p.v?SEAL:'')+'</b>'+(p.couple?p.a+' \u00b7 ':'')+p.d+'</span></button>';
   }
@@ -1200,15 +1263,15 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 
   render();
 
-  // Once the page scrolls, the top bar goes solid so the name is always easy to read.
-  var topBar=$('.bar');function stuck(){topBar.classList.toggle('stuck',window.scrollY>4)}
-  window.addEventListener('scroll',stuck,{passive:true});stuck();
+  var topBar=$('.bar');
+  var hero=$('.hero');
+  // Past the sign, the top bar goes solid and picks up its button.
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){topBar.classList.toggle('past',!e[0].isIntersecting)},{rootMargin:'-66px 0px 0px 0px'}).observe(hero)}
 
-  function stops(){$$('.phones').forEach(function(x){if(x.scrollWidth>x.clientWidth+2&&getComputedStyle(x).overflowX==='auto')x.tabIndex=0;else x.removeAttribute('tabindex')})}
-  stops();window.addEventListener('resize',stops);
-
-  var st=$('#sticky'),hero=$('.hero');
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)},{threshold:0}).observe(hero)}
+  // The sign: it strikes when the page opens (that part is CSS), again when you reach the bottom, and any time you tap it.
+  function strike(s){if(reduce)return;s.classList.add('go','hold');void s.offsetWidth;s.classList.remove('hold')}
+  $$('.sign').forEach(function(s){s.addEventListener('click',function(){strike(s)})});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();strike(e[0].target)}},{threshold:.5}).observe($('.sign.two'))}
 })();
 </script>
 <script>
@@ -1216,10 +1279,10 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 // To update: swap events.json. Nothing past its last day ever shows, and with no list the section stays hidden.
 (function(){
   var sec=document.getElementById('tonight'),days=sec.querySelector('.days'),list=sec.querySelector('.list');
-  var LATE=240,CAP=6,DAYS=7,data=null,pick='',all=false;
+  var LATE=300,CAP=6,DAYS=7,data=null,pick='',all=false;
   function pad(n){return (n<10?'0':'')+n}
   function shift(d,n){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
-  // A night runs until 4 AM, so 1 AM on Saturday still counts as Friday.
+  // A night runs until 5 AM, so 1 AM on Saturday still counts as Friday.
   function orlando(){
     var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
     var d=p.year+'-'+pad(p.month)+'-'+pad(p.day),m=p.hour%24*60+p.minute;
@@ -1258,7 +1321,12 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
       if(e.d<now.d||e.d>last||e.d>data.until||over(e,now))return;
       if(!by[e.d]){by[e.d]=[];ds.push(e.d)}by[e.d].push(e);
     });
-    sec.hidden=!ds.length;if(!ds.length)return;
+    sec.hidden=!ds.length;
+    // Orlando's clock: today from 5 AM, tonight from 5 PM.
+    document.getElementById('when').textContent=(now.m>=1020?'Tonight':'Today')+' in';
+    var on=by[now.d]?by[now.d].length:0,tick=document.getElementById('tick');tick.hidden=!on;
+    tick.textContent=on+(on===1?' thing':' things')+' on '+(now.m>=1020?'tonight':'today');
+    if(!ds.length)return;
     if(!by[pick]){pick=ds[0];all=false}
     days.textContent='';
     ds.forEach(function(d){
