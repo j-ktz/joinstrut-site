@@ -49,7 +49,7 @@ p{margin:0}
 .huge span{display:block;white-space:nowrap}
 
 .bar{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;transition:background .25s}
-.bar.past{background:var(--ink)}
+.bar.past,.bar.solid{background:var(--ink)}
 .bar .brand{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none;min-height:44px}
 .bar img{width:34px;height:34px;border-radius:9px;margin-right:0;transition:opacity .25s,margin .25s}
 .bar:not(.past) img{opacity:0;margin-left:-44px}
@@ -1267,6 +1267,8 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   var hero=$('.hero');
   // Past the sign, the top bar goes solid and picks up its button.
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){topBar.classList.toggle('past',!e[0].isIntersecting)},{rootMargin:'-66px 0px 0px 0px'}).observe(hero)}
+  // The headline slides under the bar before the hero is gone, so the bar goes solid as soon as it gets there.
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){topBar.classList.toggle('solid',e[e.length-1].boundingClientRect.top<66)},{rootMargin:'-66px 0px 0px 0px',threshold:[0,1]}).observe($('h1',hero))}
 
   // The sign: it strikes when the page opens (that part is CSS), again when you reach the bottom, and any time you tap it.
   function strike(s){if(reduce)return;s.classList.add('go','hold');void s.offsetWidth;s.classList.remove('hold')}
